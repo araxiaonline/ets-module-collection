@@ -10,4 +10,4 @@
  * 4 = Debug
  * 5 = Log
  */
-_G["ets_loglevel"] = 5; 
+_G["ets_loglevel"] = 3; 

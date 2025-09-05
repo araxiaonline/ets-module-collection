@@ -898,7 +898,11 @@ if (!aio.AddAddon()) {
             aio.Handle("MythicAdvUI", "GetNextLevelCost", advId);
         }
 
-        UpdateRanks();                
+        // Only update ranks if UI elements exist
+        const topRankText = GetAnyComponent<WoWAPI.FontString>("topbar_rank");
+        if (topRankText) {
+            UpdateRanks();
+        }
     };
 
     AdvanceUIHandlers.UpdateNextLevelCost = (cost: any) => {        
@@ -912,7 +916,6 @@ if (!aio.AddAddon()) {
     AdvanceUIHandlers.ShowUpgradeWindow = (type: AdvancementType) => {
         advancementState.ClearState();
         advancementState.SetType(type);
-        aio.Handle("MythicAdvUI", "GetAdvancementState");
 
         if(!UpgradeUIFrames.has(type)) {                   
            frame = CreateUpgradeWindow(type);
@@ -921,13 +924,12 @@ if (!aio.AddAddon()) {
            frame = UpgradeUIFrames.get(type);
         }
 
-        let ids = advancementState.GetShownIds();
-        AIO_debug("Shown ids", ids[0]);
+        frame?.SetScript("OnShow", (frame: WoWAPI.Frame) => {
+            // Request advancement state AFTER UI is created and shown
+            aio.Handle("MythicAdvUI", "GetAdvancementState");
+        }); 
 
         frame?.Show();
-        // if (advancementState.GetShownIds().length > 0 && frame) {
-        //     UpdateRanks();
-        // }
     };
 
 
