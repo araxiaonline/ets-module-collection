@@ -94,6 +94,28 @@ export const STAT_ADVANCEMENT_SPELLS = {
 const RARE_ITEM_REQUIREMENT = 20;
 const MYTHIC_ITEM_REQUIREMENT = 5;
 
+function getRareRequirementForMaterial(materialId: number): number {
+    // Ore, cloth, leather, essence = 20
+    if (materialId === 1 || materialId === 2) return 20; // cloth
+    if (materialId === 5 || materialId === 6) return 20; // ore
+    if (materialId === 7 || materialId === 8) return 20; // leather
+    if (materialId === 11 || materialId === 12) return 20; // essence
+
+    // Gem, alchemy = 5
+    if (materialId === 3 || materialId === 4) return 5; // alchemy
+    if (materialId === 9 || materialId === 10) return 5; // gem
+
+    // Cold, flame, arcane, dark, earth = 10
+    if (materialId === 13 || materialId === 14) return 10; // cold
+    if (materialId === 15 || materialId === 16) return 10; // flame
+    if (materialId === 17 || materialId === 18) return 10; // arcane
+    if (materialId === 19 || materialId === 20) return 10; // dark
+    if (materialId === 21 || materialId === 22) return 10; // earth
+
+    // Fallback to default rare requirement
+    return RARE_ITEM_REQUIREMENT;
+}
+
 // Get the total number of items in the stack for the given item
 function GetTotalStackCount(item: Item): number {
     if (!item) return 0;
@@ -286,7 +308,8 @@ PrintInfo(`materialId: ${materialId} and spell: ${spell.GetEntry()}`);
     }
 
     if(IsRareFusionItem(fusedItemEntry)) {
-        if(target.GetCount() < RARE_ITEM_REQUIREMENT) {
+        const rareRequirement = getRareRequirementForMaterial(materialId);
+        if(target.GetCount() < rareRequirement) {
             player.SendBroadcastMessage("You do not have enough materials to apply fusion"); 
             player.PlayDistanceSound(847); 
             return false; 
@@ -304,8 +327,8 @@ PrintInfo(`materialId: ${materialId} and spell: ${spell.GetEntry()}`);
             player.RemoveItem(target, MAX_STACK_SIZE);
         } else {
             totalFused = Math.floor(Math.random() * 3) + 1;
-            removeCount = RARE_ITEM_REQUIREMENT;
-            target.SetCount(target.GetCount() - RARE_ITEM_REQUIREMENT);
+            removeCount = rareRequirement;
+            target.SetCount(target.GetCount() - rareRequirement);
             player.SaveToDB();
             player.RemoveItem(target, 1);
         }
