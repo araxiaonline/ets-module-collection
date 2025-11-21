@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "module": "CommonJS",
+    "outDir": "./dist/single-file",
+    "rootDir": "./",
+    "strict": true
+  },
+  "include": ["modules/UI/mythicplus/mythic_npcs.ts"]
+}
