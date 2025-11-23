@@ -635,6 +635,11 @@ const handleBossDeath: creature_event_on_died = (event: number, creature: Creatu
         return false;
     }
     
+    if(!config.spawnConfig) {
+        PrintError(`No spawn config found for boss ID ${bossId} on map ${mapId}`);
+        return false;
+    }
+
     // Spawn the blue portal 
     const startLoc = config.spawnConfig.portalLocation;
     const endLoc = config.spawnConfig.moveToLocation;
@@ -648,7 +653,7 @@ const handleBossDeath: creature_event_on_died = (event: number, creature: Creatu
     );
     
     // Spawn the special NPC at the portal location
-    const npc = portal.SpawnCreature(
+    const npc = portal?.SpawnCreature(
         NPCIds[npcType],
         startLoc.x, startLoc.y, startLoc.z, startLoc.o,
         TempSummonType.TEMPSUMMON_TIMED_DESPAWN, despawnTime
